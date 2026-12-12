@@ -2,34 +2,24 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-// La información general sobre un ensamblado se controla mediante el siguiente 
-// conjunto de atributos. Cambie los valores de estos atributos para modificar la información
-// asociada a un ensamblado.
+// Datos del proyecto. Visual Studio los muestra en las propiedades del .dll
+// (clic derecho > Propiedades > Detalles). No afectan cómo funciona el examen.
 [assembly: AssemblyTitle("ExamenUH")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyDescription("Examen de C# en ASP.NET Web Forms con SQL Server")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyCompany("Universidad Hispanoamericana")]
 [assembly: AssemblyProduct("ExamenUH")]
-[assembly: AssemblyCopyright("Copyright ©  2026")]
+[assembly: AssemblyCopyright("Copyright © Sebastián Vargas 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
-// Si ComVisible se establece en false, los componentes COM no verán los 
-// tipos de este ensamblado. Si necesita obtener acceso a un tipo de este ensamblado desde 
-// COM, establezca el atributo ComVisible en true en este tipo.
+// No usamos COM, así que lo dejamos apagado.
 [assembly: ComVisible(false)]
 
-// El siguiente GUID sirve como ID de typelib si este proyecto se expone a COM
+// Identificador único del proyecto. No cambiarlo.
 [assembly: Guid("f104eb93-6c25-4ba2-9ea2-36b369df1048")]
 
-// La información de versión de un ensamblado consta de los siguientes cuatro valores:
-//
-//      Versión principal
-//      Versión secundaria 
-//      Número de compilación
-//      Revisión
-//
-// Puede especificar todos los valores o usar los valores predeterminados de número de compilación y de revisión 
-// mediante el carácter '*', como se muestra a continuación:
+// Versión: principal.secundaria.compilación.revisión
+// Se sube a mano cuando se entrega una versión nueva.
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
