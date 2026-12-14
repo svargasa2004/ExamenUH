@@ -1,0 +1,54 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="ExamenUH.CapaPresentacion.Site" %>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exámenes UH</title>
+    <%-- Letra Lexend desde Google Fonts. Si no hay internet se usa la letra del sistema. --%>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
+    <%-- El código le agrega la fecha del archivo (?v=...) para que el navegador no use una copia vieja. --%>
+    <link id="lnkEstilos" rel="stylesheet" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="encabezado">
+            <asp:HyperLink ID="lnkMarca" runat="server" NavigateUrl="~/CapaPresentacion/Inicio.aspx" CssClass="marca">
+                <span class="marca-icono" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                </span>
+                Exámenes UH
+            </asp:HyperLink>
+
+            <asp:Panel ID="pnlMenu" runat="server" CssClass="menu">
+                <asp:HyperLink ID="lnkInicio" runat="server" NavigateUrl="~/CapaPresentacion/Inicio.aspx">Inicio</asp:HyperLink>
+                <asp:HyperLink ID="lnkHistorial" runat="server" NavigateUrl="~/CapaPresentacion/Historial.aspx">Historial</asp:HyperLink>
+                <asp:PlaceHolder ID="phAdmin" runat="server">
+                    <asp:HyperLink ID="lnkPreguntas" runat="server" NavigateUrl="~/CapaPresentacion/Admin/Preguntas.aspx">Preguntas</asp:HyperLink>
+                    <asp:HyperLink ID="lnkUsuarios" runat="server" NavigateUrl="~/CapaPresentacion/Admin/Usuarios.aspx">Usuarios</asp:HyperLink>
+                    <asp:HyperLink ID="lnkPersonas" runat="server" NavigateUrl="~/CapaPresentacion/Admin/Personas.aspx">Personas</asp:HyperLink>
+                    <asp:HyperLink ID="lnkTipos" runat="server" NavigateUrl="~/CapaPresentacion/Admin/Tipos.aspx">Tipos</asp:HyperLink>
+                    <asp:HyperLink ID="lnkRoles" runat="server" NavigateUrl="~/CapaPresentacion/Admin/Roles.aspx">Roles</asp:HyperLink>
+                </asp:PlaceHolder>
+            </asp:Panel>
+
+            <asp:Panel ID="pnlUsuario" runat="server" CssClass="usuario">
+                <asp:Label ID="lblIniciales" runat="server" CssClass="avatar"></asp:Label>
+                <span class="usuario-datos">
+                    <asp:Label ID="lblNombre" runat="server"></asp:Label>
+                    <asp:Label ID="lblRol" runat="server" CssClass="usuario-rol"></asp:Label>
+                </span>
+                <asp:LinkButton ID="btnSalir" runat="server" CssClass="salir" OnClick="btnSalir_Click">Cerrar sesión</asp:LinkButton>
+            </asp:Panel>
+        </header>
+
+        <main class="contenido">
+            <asp:ContentPlaceHolder ID="Contenido" runat="server"></asp:ContentPlaceHolder>
+        </main>
+    </form>
+</body>
+</html>
