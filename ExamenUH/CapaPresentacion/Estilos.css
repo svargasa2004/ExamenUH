@@ -1,0 +1,506 @@
+﻿
+/* ---------- Colores y letra ---------- */
+:root {
+    --tinta: #1a1c2e;          /* texto principal */
+    --gris: #5d6178;           /* texto secundario */
+    --linea: #e3e5ef;          /* bordes */
+    --papel: #f5f6fb;          /* fondo general */
+    --blanco: #ffffff;
+    --indigo: #3d2fd6;         /* color de la marca y de los botones */
+    --indigo-oscuro: #2c20a8;
+    --indigo-suave: #eceafd;
+    --sol: #ffc845;            /* acento: progreso y detalles */
+    --bien: #138a5c;
+    --bien-suave: #e4f6ee;
+    --mal: #c93650;
+    --mal-suave: #fdebee;
+    --alerta: #8a5a00;
+    --alerta-suave: #fff4d6;
+
+    /* Color de la materia. Lo cambian las clases tema-1, tema-2 y tema-3. */
+    --tema: var(--indigo);
+    --tema-suave: var(--indigo-suave);
+    --tema-oscuro: var(--indigo-oscuro);
+
+    --radio: 14px;
+    --letra: "Lexend", "Segoe UI", system-ui, sans-serif;
+}
+
+.tema-1 { --tema: #6c4bf4; --tema-suave: #efeafe; --tema-oscuro: #4a2bc9; }   /* C# */
+.tema-2 { --tema: #0b8e9a; --tema-suave: #e1f5f6; --tema-oscuro: #066a73; }   /* Física */
+.tema-3 { --tema: #d27711; --tema-suave: #fdf0de; --tema-oscuro: #9e5605; }   /* Historia */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--letra);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+h2 { margin: 32px 0 14px; font-size: 20px; font-weight: 600; }
+p { margin: 0 0 12px; }
+a { color: var(--indigo); }
+.subtitulo { display: block; color: var(--gris); margin: 0 0 20px; }
+.centro { text-align: center; }
+
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+    padding: 12px 28px;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--linea);
+}
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--tinta);
+    text-decoration: none;
+}
+.marca-icono {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--indigo);
+    color: var(--sol);
+}
+.menu { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.menu a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--gris);
+    text-decoration: none;
+    font-size: 15px;
+}
+.menu a:hover { color: var(--tinta); background: var(--papel); }
+.menu a.activo { color: var(--indigo); background: var(--indigo-suave); font-weight: 600; }
+
+.usuario { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--sol);
+    color: var(--tinta);
+    font-weight: 700;
+    font-size: 14px;
+}
+.usuario-datos { display: flex; flex-direction: column; line-height: 1.25; }
+.usuario-rol { color: var(--gris); font-size: 13px; }
+.salir { color: var(--mal); text-decoration: none; font-weight: 600; margin-left: 6px; }
+
+/* ---------- Contenedores ---------- */
+.contenido { padding: 36px 20px 60px; }
+.tarjeta {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    padding: 32px;
+}
+.tarjeta-chica { max-width: 460px; }
+.tarjeta-ancha { max-width: 1040px; }
+.pagina { max-width: 1040px; margin: 0 auto; }
+
+/* ---------- Login: dos paneles ---------- */
+.login {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    max-width: 980px;
+    min-height: 520px;
+    margin: 20px auto 0;
+    background: var(--blanco);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--linea);
+}
+.login-portada {
+    position: relative;
+    padding: 48px 44px;
+    background: var(--indigo);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+.login-portada h1 { font-size: 40px; max-width: 12ch; }
+.login-portada p { color: #d9d5ff; max-width: 34ch; }
+.login-materias { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+.login-materias span {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 14px;
+}
+/* Teclas A B C D de fondo: el mismo lenguaje visual de las opciones del examen. */
+.login-teclas { position: absolute; right: -30px; bottom: 70px; display: grid; grid-template-columns: repeat(2, 84px); gap: 14px; transform: rotate(-8deg); }
+.login-teclas b {
+    display: grid;
+    place-items: center;
+    height: 84px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    border-bottom: 6px solid rgba(0, 0, 0, 0.18);
+    font-size: 36px;
+    color: rgba(255, 255, 255, 0.55);
+}
+.login-teclas b:nth-child(3) { background: var(--sol); color: var(--tinta); border-bottom-color: #d9a21c; }
+.login-formulario { padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; }
+
+/* ---------- Formularios ---------- */
+.formulario { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+.formulario label, .filtros label { font-size: 14px; font-weight: 600; margin-top: 10px; }
+.formulario input[type=text],
+.formulario input[type=email],
+.formulario input[type=password],
+.formulario input:not([type]),
+.formulario select,
+.formulario textarea,
+.filtros select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--linea);
+    border-radius: 10px;
+    font: inherit;
+    background: var(--blanco);
+    color: var(--tinta);
+}
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus, .filtros select:focus {
+    outline: none;
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 4px var(--indigo-suave);
+}
+.formulario-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.formulario-columnas > div { display: flex; flex-direction: column; gap: 6px; }
+.formulario-columnas .acciones, .formulario-columnas .casilla { grid-column: 1 / -1; }
+.casilla { margin-top: 12px; font-size: 15px; }
+.casilla input { margin-right: 8px; accent-color: var(--indigo); }
+.ayuda { font-size: 13px; color: var(--gris); }
+
+.filtros { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.filtros > div { display: flex; flex-direction: column; gap: 6px; min-width: 220px; }
+
+/* ---------- Botones ---------- */
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.acciones-centro { justify-content: center; }
+.acciones-separadas { justify-content: space-between; align-items: center; }
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+/* Los botones principales "se hunden" al presionarlos, como una tecla. */
+.btn-principal { background: var(--indigo); color: #fff; border-bottom: 4px solid var(--indigo-oscuro); }
+.btn-principal:hover { background: var(--indigo-oscuro); }
+.btn-principal:active { transform: translateY(2px); border-bottom-width: 2px; }
+.btn-secundario { background: var(--blanco); color: var(--tinta); border-color: var(--linea); }
+.btn-secundario:hover { border-color: var(--tinta); }
+.btn-ancho { width: 100%; margin-top: 18px; }
+.btn[disabled], .btn.aspNetDisabled { opacity: .35; cursor: default; transform: none; }
+
+/* Dentro de un examen o resultado, el botón principal toma el color de la materia. */
+.examen .btn-principal, .materia .btn-principal { background: var(--tema); border-bottom-color: var(--tema-oscuro); }
+.examen .btn-principal:hover, .materia .btn-principal:hover { background: var(--tema-oscuro); }
+
+.enlace { color: var(--indigo); text-decoration: none; margin-right: 14px; font-size: 14px; font-weight: 600; }
+.enlace:hover { text-decoration: underline; }
+.enlace-peligro { color: var(--mal); }
+
+/* ---------- Mensajes ---------- */
+.aviso { display: block; padding: 12px 16px; border-radius: 10px; margin: 14px 0; font-size: 15px; }
+.aviso:empty { display: none; }
+.aviso-error { background: var(--mal-suave); color: var(--mal); }
+.aviso-exito { background: var(--bien-suave); color: var(--bien); }
+.aviso-alerta { background: var(--alerta-suave); color: var(--alerta); }
+
+/* ---------- Tablas ---------- */
+.tabla { overflow-x: auto; border: 1px solid var(--linea); border-radius: 12px; }
+.grid { width: 100%; border-collapse: collapse; font-size: 15px; }
+.grid th {
+    text-align: left;
+    padding: 12px 16px;
+    background: var(--papel);
+    color: var(--gris);
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.grid td { padding: 12px 16px; border-top: 1px solid var(--linea); vertical-align: middle; }
+.grid tr:hover td { background: #fafaff; }
+
+/* Nota en una "pastilla" de color según aprobó o no. */
+.chip { display: inline-block; min-width: 52px; padding: 3px 12px; border-radius: 999px; font-weight: 700; text-align: center; font-size: 14px; }
+.chip-bien { background: var(--bien-suave); color: var(--bien); }
+.chip-mal { background: var(--mal-suave); color: var(--mal); }
+.chip-gris { background: var(--papel); color: var(--gris); }
+
+/* ---------- Inicio del alumno: tarjetas de materia ---------- */
+.saludo { margin-bottom: 28px; }
+.materias { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.materia {
+    display: flex;
+    flex-direction: column;
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    overflow: hidden;
+}
+.materia-portada {
+    position: relative;
+    height: 120px;
+    background: var(--tema);
+    color: #fff;
+    padding: 18px 20px;
+    overflow: hidden;
+}
+/* Letra grande de fondo con la inicial de la materia. */
+.materia-portada span {
+    position: absolute;
+    right: 14px;
+    bottom: -26px;
+    font-size: 118px;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.22);
+}
+.materia-cuerpo { padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.materia-cuerpo h2 { margin: 0; font-size: 22px; }
+.materia-cuerpo p { color: var(--gris); font-size: 14px; flex: 1; }
+.materia-cuerpo .btn { margin-top: 10px; }
+
+.recientes { margin-top: 40px; }
+.reciente {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--tinta);
+}
+.reciente:hover { border-color: var(--indigo); }
+.reciente-marca { width: 10px; height: 40px; border-radius: 6px; background: var(--tema); }
+.reciente-texto { flex: 1; display: flex; flex-direction: column; }
+.reciente-texto small { color: var(--gris); }
+.vacio { color: var(--gris); padding: 18px; border: 1.5px dashed var(--linea); border-radius: 12px; text-align: center; }
+
+/* ---------- Examen ---------- */
+.examen { max-width: 760px; margin: 0 auto; }
+.examen-cabecera {
+    background: var(--tema);
+    color: #fff;
+    border-radius: 18px 18px 0 0;
+    padding: 22px 28px 20px;
+}
+.examen-cabecera h1 { font-size: 22px; margin: 0; }
+.examen-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.examen-fila span { opacity: .9; font-size: 15px; }
+.barra { height: 8px; background: rgba(255, 255, 255, 0.25); border-radius: 99px; margin-top: 14px; overflow: hidden; }
+.relleno { height: 100%; background: var(--sol); border-radius: 99px; transition: width .4s ease; }
+
+.examen-cuerpo {
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    padding: 28px;
+}
+.pregunta-numero {
+    display: inline-grid;
+    place-items: center;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 10px;
+    border-radius: 14px;
+    background: var(--tema-suave);
+    color: var(--tema-oscuro);
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+.pregunta { display: block; font-size: 22px; font-weight: 600; line-height: 1.35; margin-bottom: 24px; max-width: 60ch; }
+
+/* Opciones: cada una es una fila con una tecla A, B, C, D… Las letras salen solas con un contador,
+   así funcionan con 2, 4 o las opciones que tenga la pregunta. */
+.opciones { list-style: none; padding: 0; margin: 0; counter-reset: opcion; }
+.opciones li { position: relative; counter-increment: opcion; margin-bottom: 12px; }
+.opciones input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opciones label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 2px solid var(--linea);
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: border-color .15s, background .15s;
+}
+.opciones label::before {
+    content: counter(opcion, upper-alpha);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--papel);
+    border-bottom: 3px solid var(--linea);
+    font-weight: 700;
+    color: var(--gris);
+}
+.opciones label:hover { border-color: var(--tema); }
+.opciones input:checked + label { border-color: var(--tema); background: var(--tema-suave); }
+.opciones input:checked + label::before { background: var(--tema); color: #fff; border-bottom-color: var(--tema-oscuro); }
+.opciones input:focus-visible + label { outline: 3px solid var(--sol); outline-offset: 2px; }
+
+/* Mapa de preguntas: un círculo por pregunta para saltar a cualquiera. */
+.mapa { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--linea); }
+.mapa-titulo { display: flex; justify-content: space-between; font-size: 14px; color: var(--gris); margin-bottom: 10px; }
+.mapa-puntos { display: flex; flex-wrap: wrap; gap: 8px; }
+.punto {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--linea);
+    color: var(--gris);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.punto:hover { border-color: var(--tema); color: var(--tema-oscuro); }
+.punto.respondida { background: var(--tema-suave); border-color: var(--tema-suave); color: var(--tema-oscuro); }
+.punto.actual { border-color: var(--tema); background: var(--tema); color: #fff; }
+
+/* ---------- Resultado ---------- */
+.resultado-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-top: 8px solid var(--tema);
+    border-radius: 18px;
+    padding: 28px 32px;
+}
+/* Anillo de la nota: el borde se llena según --nota (de 0 a 100). */
+.anillo {
+    --nota: 0;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: conic-gradient(var(--tema) calc(var(--nota) * 1%), var(--tema-suave) 0);
+}
+.anillo-centro {
+    display: grid;
+    place-items: center;
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: var(--blanco);
+    text-align: center;
+}
+.anillo-centro strong { display: block; font-size: 44px; line-height: 1; font-weight: 800; }
+.anillo-centro small { color: var(--gris); font-size: 13px; }
+.resultado-texto { flex: 1; min-width: 220px; }
+.resultado-texto h1 { font-size: 26px; }
+.resultado { display: inline-block; padding: 6px 16px; border-radius: 999px; font-weight: 700; margin-bottom: 14px; }
+.aprobado { background: var(--bien-suave); color: var(--bien); }
+.reprobado { background: var(--mal-suave); color: var(--mal); }
+.cifras { display: flex; gap: 28px; flex-wrap: wrap; }
+.cifras div { display: flex; flex-direction: column; }
+.cifras strong { font-size: 24px; }
+.cifras small { color: var(--gris); font-size: 14px; }
+
+.item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 4px 14px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+}
+.item-icono {
+    grid-row: span 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 18px;
+}
+.item.bien .item-icono { background: var(--bien-suave); color: var(--bien); }
+.item.mal .item-icono { background: var(--mal-suave); color: var(--mal); }
+.item-pregunta { font-weight: 600; }
+.item-respuesta { color: var(--gris); font-size: 15px; }
+.item.mal .item-respuesta { color: var(--mal); }
+.item-correcta { color: var(--bien); font-weight: 600; font-size: 15px; }
+
+.titulo-inicio { font-size: 28px; margin: 8px 0 20px; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+    /* En celular: marca y usuario arriba, el menú en una fila que se desliza de lado. */
+    .encabezado { padding: 10px 16px; gap: 10px; }
+    .marca { flex: 1; }
+    .usuario-datos { display: none; }
+    .menu { order: 3; width: 100%; flex: none; flex-wrap: nowrap; overflow-x: auto; }
+    .menu a { white-space: nowrap; }
+    .contenido { padding: 20px 12px 40px; }
+    .tarjeta { padding: 22px 18px; }
+    h1 { font-size: 24px; }
+    .login { grid-template-columns: 1fr; margin-top: 0; }
+    .login-portada { padding: 32px 26px; min-height: 240px; }
+    .login-portada h1 { font-size: 30px; }
+    .login-teclas { display: none; }
+    .login-formulario { padding: 30px 26px; }
+    .formulario-columnas { grid-template-columns: 1fr; }
+    .examen-cabecera, .examen-cuerpo { padding-left: 18px; padding-right: 18px; }
+    .pregunta { font-size: 19px; }
+    .acciones .btn { flex: 1; }
+    .resultado-cabecera { padding: 22px; justify-content: center; text-align: center; }
+    .cifras { justify-content: center; }
+}
+
+/* Si la persona pidió menos animaciones en su sistema, se respetan. */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

@@ -67,15 +67,100 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="CapaPresentacion\Admin\Personas.aspx" />
+    <Content Include="CapaPresentacion\Admin\PreguntaEditar.aspx" />
+    <Content Include="CapaPresentacion\Admin\Preguntas.aspx" />
+    <Content Include="CapaPresentacion\Admin\Roles.aspx" />
+    <Content Include="CapaPresentacion\Admin\Tipos.aspx" />
+    <Content Include="CapaPresentacion\Admin\Usuarios.aspx" />
     <Content Include="CapaPresentacion\Examen.aspx" />
+    <Content Include="CapaPresentacion\Historial.aspx" />
+    <Content Include="CapaPresentacion\Inicio.aspx" />
+    <Content Include="CapaPresentacion\Login.aspx" />
     <Content Include="CapaPresentacion\Notafinal.aspx" />
+    <Content Include="CapaPresentacion\SinAcceso.aspx" />
+    <Content Include="CapaPresentacion\Site.Master" />
+    <Content Include="CapaPresentacion\Estilos.css" />
+    <Content Include="Default.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CapaDatos\cls_pregunta.cs" />
-    <Compile Include="CapaDatos\cls_respuesta.cs" />
-    <Compile Include="CapaLogica\DBconn.cs" />
-    <Compile Include="CapaLogica\Examen_logica.cs" />
+    <Compile Include="Entidades\cls_detalle_resultado.cs" />
+    <Compile Include="Entidades\cls_intento.cs" />
+    <Compile Include="Entidades\cls_intento_pregunta.cs" />
+    <Compile Include="Entidades\cls_materia.cs" />
+    <Compile Include="Entidades\cls_persona.cs" />
+    <Compile Include="Entidades\cls_pregunta.cs" />
+    <Compile Include="Entidades\cls_respuesta.cs" />
+    <Compile Include="Entidades\cls_rol.cs" />
+    <Compile Include="Entidades\cls_tipo.cs" />
+    <Compile Include="Entidades\cls_usuario.cs" />
+    <Compile Include="CapaDatos\DBconn.cs" />
+    <Compile Include="CapaDatos\ExcepcionDatos.cs" />
+    <Compile Include="CapaDatos\IntentoDatos.cs" />
+    <Compile Include="CapaDatos\Leer.cs" />
+    <Compile Include="CapaDatos\MateriaDatos.cs" />
+    <Compile Include="CapaDatos\PersonaDatos.cs" />
+    <Compile Include="CapaDatos\PreguntaDatos.cs" />
+    <Compile Include="CapaDatos\RespuestaDatos.cs" />
+    <Compile Include="CapaDatos\RolDatos.cs" />
+    <Compile Include="CapaDatos\TipoDatos.cs" />
+    <Compile Include="CapaDatos\UsuarioDatos.cs" />
+    <Compile Include="CapaLogica\ExamenLogica.cs" />
+    <Compile Include="CapaLogica\MateriaLogica.cs" />
+    <Compile Include="CapaLogica\PersonaLogica.cs" />
+    <Compile Include="CapaLogica\PreguntaLogica.cs" />
+    <Compile Include="CapaLogica\RolLogica.cs" />
+    <Compile Include="CapaLogica\RolesSistema.cs" />
+    <Compile Include="CapaLogica\Seguridad.cs" />
+    <Compile Include="CapaLogica\TipoLogica.cs" />
+    <Compile Include="CapaLogica\UsuarioLogica.cs" />
+    <Compile Include="CapaLogica\Validar.cs" />
+    <Compile Include="CapaPresentacion\PaginaBase.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Personas.aspx.cs">
+      <DependentUpon>Personas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Personas.aspx.designer.cs">
+      <DependentUpon>Personas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\PreguntaEditar.aspx.cs">
+      <DependentUpon>PreguntaEditar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\PreguntaEditar.aspx.designer.cs">
+      <DependentUpon>PreguntaEditar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Preguntas.aspx.cs">
+      <DependentUpon>Preguntas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Preguntas.aspx.designer.cs">
+      <DependentUpon>Preguntas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Roles.aspx.cs">
+      <DependentUpon>Roles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Roles.aspx.designer.cs">
+      <DependentUpon>Roles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Tipos.aspx.cs">
+      <DependentUpon>Tipos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Tipos.aspx.designer.cs">
+      <DependentUpon>Tipos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Usuarios.aspx.cs">
+      <DependentUpon>Usuarios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Admin\Usuarios.aspx.designer.cs">
+      <DependentUpon>Usuarios.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CapaPresentacion\Examen.aspx.cs">
       <DependentUpon>Examen.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -83,12 +168,47 @@
     <Compile Include="CapaPresentacion\Examen.aspx.designer.cs">
       <DependentUpon>Examen.aspx</DependentUpon>
     </Compile>
+    <Compile Include="CapaPresentacion\Historial.aspx.cs">
+      <DependentUpon>Historial.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Historial.aspx.designer.cs">
+      <DependentUpon>Historial.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\Inicio.aspx.cs">
+      <DependentUpon>Inicio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Inicio.aspx.designer.cs">
+      <DependentUpon>Inicio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CapaPresentacion\Notafinal.aspx.cs">
       <DependentUpon>Notafinal.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="CapaPresentacion\Notafinal.aspx.designer.cs">
       <DependentUpon>Notafinal.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\SinAcceso.aspx.cs">
+      <DependentUpon>SinAcceso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\SinAcceso.aspx.designer.cs">
+      <DependentUpon>SinAcceso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
