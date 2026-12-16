@@ -1,12 +1,5 @@
 ﻿/* ==================================================================
    BASE DE DATOS DEL SISTEMA DE EXÁMENES
-
-   Este archivo arma desde cero todo lo que el sistema necesita guardar:
-   los usuarios, las preguntas, las respuestas y las notas de cada examen.
-
-   Cómo usarlo: abrirlo en SQL Server Management Studio y presionar F5.
-   Si la base ya existía, se borra y se vuelve a crear, así que siempre
-   queda igual (ojo: se pierden los exámenes que se hayan hecho).
    ================================================================== */
 
 USE master;
@@ -28,9 +21,6 @@ GO
 
 /* ==================================================================
    TABLAS
-   Una tabla es como una hoja de Excel: cada fila es un registro y cada
-   columna un dato. Las columnas que empiezan con "Id" son el número que
-   identifica cada fila y sirven para relacionar una tabla con otra.
    ================================================================== */
 
 -- Roles: el tipo de usuario (Administrador, Profesor o Alumno). Decide qué puede hacer cada quien.
@@ -103,8 +93,8 @@ CREATE TABLE dbo.Respuesta
 CREATE UNIQUE INDEX UX_Respuesta_UnaCorrecta
     ON dbo.Respuesta(IdPregunta) WHERE Correcta = 1;
 
--- Intentos: cada vez que un alumno hace un examen. Guarda quién lo hizo, de qué materia,
--- cuándo empezó y terminó, cuántas acertó, la nota y si aprobó.
+-- Intentos: cada vez que un alumno hace un examen esto guarda quién lo hizo, de qué materia,
+-- cuándo empezó y terminó, la cantidad de preguntas que acertó, la nota y si aprobó.
 CREATE TABLE dbo.Intento
 (
     IdIntento      INT IDENTITY(1,1) PRIMARY KEY,
@@ -120,7 +110,7 @@ CREATE TABLE dbo.Intento
 );
 
 -- Detalle del intento: una fila por cada pregunta del examen, con la opción que eligió el alumno.
--- Mientras no responda, la opción queda vacía. Así se puede revisar el examen pregunta por pregunta.
+-- Mientras no responda, la opción queda vacía, así se puede revisar el examen pregunta por pregunta.
 CREATE TABLE dbo.IntentoDetalle
 (
     IdIntento   INT NOT NULL CONSTRAINT FK_Detalle_Intento REFERENCES dbo.Intento(IdIntento),
@@ -133,15 +123,6 @@ GO
 
 /* ==================================================================
    PROCEDIMIENTOS ALMACENADOS
-   Un procedimiento es una instrucción guardada en la base con nombre propio
-   (por ejemplo, "agregar un rol"). La página nunca escribe SQL: siempre
-   llama a uno de estos procedimientos y le pasa los datos aparte, lo que
-   evita que alguien meta instrucciones dañinas escribiendo en un formulario.
-
-   Cuando algo no se permite (un correo repetido, borrar algo en uso), el
-   procedimiento responde con un mensaje que la página le muestra al usuario.
-   La línea SET XACT_ABORT ON hace que, si algo falla a medio camino, se
-   deshaga todo lo de ese paso y no quede información a medias.
    ================================================================== */
 
 -- ROLES ----------------------------------------------------------------
@@ -314,7 +295,7 @@ GO
 
 -- USUARIOS --------------------------------------------------------------
 
--- Lista los usuarios con su nombre y rol (sin mostrar nada de la clave).
+-- Lista los usuarios con su nombre y rol (sin mostrar la clave).
 CREATE PROCEDURE dbo.sp_Usuario_Listar
 AS
 BEGIN
@@ -445,7 +426,7 @@ GO
 
 -- PREGUNTAS -------------------------------------------------------------
 
--- Lista las preguntas de una materia (o de todas si se pasa 0), con cuántas opciones
+-- Lista las preguntas de una materia, cuántas opciones
 -- tiene cada una y cuántas están marcadas como correctas.
 CREATE PROCEDURE dbo.sp_Pregunta_Listar
     @IdMateria INT
@@ -507,7 +488,7 @@ END
 GO
 
 -- Borra una pregunta junto con sus opciones, solo si nunca ha salido en un examen
--- (si ya salió, borrarla dañaría las notas guardadas).
+-- si ya salió, borrarla dañaría las notas guardadas.
 CREATE PROCEDURE dbo.sp_Pregunta_Eliminar
     @IdPregunta INT
 AS
@@ -681,8 +662,8 @@ BEGIN
 END
 GO
 
--- Guarda la opción que eligió el alumno. Si cambia de opinión, la nueva reemplaza a la
--- anterior (no se suman puntos). No deja responder un examen ya terminado ni uno de otra persona.
+-- Guarda la opción que eligió el alumno. Si cambia de opinión, la nueva reemplaza a la anterior
+-- procurando que no se suman puntos por arreglar la respuesta. No deja responder un examen ya terminado ni uno de otra persona.
 CREATE PROCEDURE dbo.sp_Intento_GuardarRespuesta
     @IdIntento   INT,
     @IdUsuario   INT,
@@ -727,8 +708,7 @@ BEGIN
 END
 GO
 
--- Guarda la nota final. La nota la calcula el programa; aquí solo se guarda, y una sola
--- vez: un examen ya calificado no se puede volver a calificar.
+-- Guarda la nota final. La nota la calcula el programa; aquí solo se guarda, y una sola vez, un examen ya calificado no se puede volver a calificar.
 CREATE PROCEDURE dbo.sp_Intento_Finalizar
     @IdIntento INT,
     @IdUsuario INT,
@@ -749,7 +729,7 @@ BEGIN
 END
 GO
 
--- Historial de exámenes: los de un alumno, o los de todos si se pasa 0 (profesor y administrador).
+-- Historial de exámenes: los de un alumno, o los de todos si se pasa para el profesor y administrador.
 CREATE PROCEDURE dbo.sp_Intento_Listar
     @IdUsuario INT
 AS
@@ -770,7 +750,6 @@ GO
 
 /* ==================================================================
    DATOS INICIALES
-   Lo mínimo para que el sistema funcione apenas se crea la base:
    los tres roles, los tipos de identificación, las materias y las personas.
    ================================================================== */
 
@@ -787,14 +766,14 @@ INSERT INTO dbo.Persona (IdTipo, Identificacion, Nombre, Apellidos) VALUES
 (1, N'606660666', N'Sebastian',      N'Sibaja Fonseca');
 GO
 
--- Cuentas de prueba. Cada una tiene su propia clave:
+-- Cuentas de prueba y sus claves:
 --   Administrador  admin@uh.ac.cr                Admin123*
 --   Profesor       alexander.benjamin@uh.ac.cr   Benjamin2026*
 --   Alumno         sebastian.vargas@uh.ac.cr     Vargas2026*
 --   Alumno         alison.brenes@uh.ac.cr        Brenes2026*
 --   Alumno         keilor.jimenez@uh.ac.cr       Jimenez2026*
 --   Alumno         sebastian.sibaja@uh.ac.cr     Sibaja2026*
--- Para cada cuenta se crea una sal al azar y se guarda la clave revuelta, igual que hace el programa.
+
 DECLARE @sal NVARCHAR(32);
 
 SET @sal = LEFT(REPLACE(CONVERT(NVARCHAR(36), NEWID()), N'-', N''), 32);
@@ -823,10 +802,10 @@ VALUES (6, 3, N'sebastian.sibaja@uh.ac.cr', HASHBYTES('SHA2_256', @sal + N'Sibaj
 GO
 
 /* ==================================================================
-   BANCO DE PREGUNTAS
-   20 preguntas por materia. Cada pregunta se guarda y enseguida sus
-   opciones; la que tiene un 1 al final es la correcta. Algunas son de
-   verdadero o falso (2 opciones) y otras de 4, a propósito.
+   PREGUNTAS
+   20 preguntas por materia. Cada pregunta se guarda con sus
+   opciones, la que tiene un 1 al final es la correcta. Algunas son de
+   verdadero o falso (2 opciones) y otras de 4.
    ================================================================== */
 
 DECLARE @m INT, @p INT;
@@ -1081,8 +1060,7 @@ SET @p = SCOPE_IDENTITY();
 INSERT INTO dbo.Respuesta (IdPregunta, Descripcion, Correcta) VALUES (@p, N'Verdadero', 1), (@p, N'Falso', 0);
 GO
 
--- Revisión final: al terminar deben aparecer dos tablas abajo, una con 20 preguntas
--- por materia y otra con los 6 usuarios. Si se ven así, todo quedó bien.
+-- Revisión final: al terminar deben aparecer dos tablas abajo, una con 20 preguntas por materia y otra con los 6 usuarios.
 SELECT m.Nombre AS Materia, COUNT(p.IdPregunta) AS Preguntas
 FROM dbo.Materia m
 LEFT JOIN dbo.Pregunta p ON p.IdMateria = m.IdMateria
